@@ -18,7 +18,8 @@
   --linha: #E4EBF1;
   --linha-forte: #D9E2EA;
   --raio: 3px;
-  --larg: 1140px;
+  /* 90% da janela (mais o respiro), nunca menor que os 1140px de antes, com teto. */
+  --larg: clamp(1140px, calc(90vw + 48px), 1728px);
   --gutter: 24px;
 }
 
@@ -428,6 +429,17 @@ img { max-width: 100%; height: auto; }
   left: 12px; top: 12px; z-index: 100;
   background: #fff; padding: 10px 14px; border-radius: var(--raio);
   box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+
+/* Monitor grande: a letra cresce um pouco junto com a largura. */
+@media (min-width: 1700px) {
+  body { font-size: 18px; }
+  h1 { font-size: 62px; }
+  h2 { font-size: 38px; }
+  h3 { font-size: 21px; }
+  .lede { font-size: 22px; }
+  .cartao p { font-size: 16.5px; }
+  .menu a { font-size: 16px; }
 }
 
 @media (max-width: 900px) {
